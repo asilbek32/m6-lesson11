@@ -3,7 +3,8 @@ import ShopCard from "../../components/shop-card";
 import { useSelector } from "react-redux";
 
 const Cart = () => {
-  const { data, total } = useSelector((state) => state.cartSlice);
+  const { data } = useSelector((state) => state.cartSlice);
+  const totalPrice = data.reduce((acc, value) => (acc += value.userPrice), 0);
   return (
     <div>
       <section className="bg-white py-8 antialiased dark:bg-gray-900 md:py-16">
@@ -64,7 +65,7 @@ const Cart = () => {
                       Total
                     </dt>
                     <dd className="text-base font-bold text-gray-900 dark:text-white">
-                      {total}
+                      ${totalPrice?.toFixed(2)}
                     </dd>
                   </dl>
                 </div>

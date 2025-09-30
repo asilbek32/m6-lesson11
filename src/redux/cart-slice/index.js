@@ -2,7 +2,6 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   data: JSON.parse(localStorage.getItem("cart")) || [],
-  total: 0,
 };
 const cartSlice = createSlice({
   name: "cart",
@@ -63,7 +62,7 @@ const cartSlice = createSlice({
       state.data = shop;
       localStorage.setItem("cart", JSON.stringify(shop));
     },
-    setTotal(state) {},
+    
   },
 });
 

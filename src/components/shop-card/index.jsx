@@ -1,10 +1,11 @@
 import React from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { decrement, deleteData, increment } from "../../redux/cart-slice";
 import toast from "react-hot-toast";
 
 const ShopCard = (props) => {
   const dispatch = useDispatch();
+
 
   const { thumbnail, description, price, userPrice, count, id } = props;
   return (
